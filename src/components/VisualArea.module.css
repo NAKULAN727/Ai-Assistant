@@ -1,0 +1,196 @@
+.wrapper {
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.stepIndicator {
+  padding: 12px 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.canvas {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  min-height: 300px;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.visualContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.groupLabel {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* Grid for objects */
+.grid {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  align-items: center;
+}
+
+.gridItem {
+  animation: popIn 0.3s ease both;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Addition */
+.additionLayout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.operatorRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.equalsRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 2px solid var(--color-border);
+}
+
+.operator {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+/* Subtraction */
+.subtractionLayout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.removeLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.removeCount {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-danger, #EF4444);
+}
+
+.removing {
+  opacity: 0.6;
+  animation: fadeRemove 0.5s ease both;
+}
+
+@keyframes fadeRemove {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0.6; transform: scale(0.9); }
+}
+
+.removedItem {
+  position: relative;
+  display: inline-flex;
+}
+
+.crossOut {
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  right: -6px;
+  height: 3px;
+  background: var(--color-error, #EF4444);
+  transform: rotate(-12deg);
+  border-radius: 2px;
+}
+
+/* Multiplication */
+.multiplicationLayout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.multiplicationLabel {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Coins */
+.coinRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  max-width: 300px;
+}
+
+/* Result */
+.resultBadge {
+  width: 80px;
+  height: 80px;
+  background: var(--color-success);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+  50% { box-shadow: 0 0 0 16px rgba(34, 197, 94, 0); }
+}
+
+.checkmark {
+  font-size: 2.5rem;
+  color: white;
+  font-weight: 700;
+}
+
+.resultText {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
