@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom spin animation for the loading spinner
+   (Tailwind's built-in animate-spin uses the same keyframe name,
+    but we define it here to be explicit.) */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Shimmer gradient animation used by BlankRenderer */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}

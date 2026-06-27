@@ -1,0 +1,101 @@
+/* ─── Shared visual container ─────────────────────────────── */
+.visualSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ─── Fade-in + rise (addition objects) ──────────────────── */
+@keyframes fadeRise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fadeRise {
+  opacity: 0;
+  animation: fadeRise 0.35s ease forwards;
+  animation-delay: calc(var(--i) * 300ms);
+}
+
+/* ─── Fade-out + shrink (subtraction objects) ────────────── */
+@keyframes fadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0); }
+}
+
+.fadeOut {
+  animation: fadeOut 0.35s ease forwards;
+  animation-delay: calc(var(--i) * 300ms);
+}
+
+/* ─── Group fade-in (multiplication) ─────────────────────── */
+@keyframes groupFade {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.groupFade {
+  opacity: 0;
+  animation: groupFade 0.4s ease forwards;
+  animation-delay: calc(var(--g) * 400ms);
+}
+
+/* ─── Slide into group (division) ────────────────────────── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.slideIn {
+  opacity: 0;
+  animation: slideIn 0.35s ease forwards;
+  animation-delay: calc(var(--i) * 300ms);
+}
+
+/* ─── Simple fade-in (coins, clock, shapes) ──────────────── */
+@keyframes simpleFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.simpleFade {
+  opacity: 0;
+  animation: simpleFade 0.5s ease forwards;
+  animation-delay: calc(var(--i, 0) * 150ms);
+}
+
+/* ─── Fraction fill transition ───────────────────────────── */
+.fractionSlice {
+  transition: fill 0.4s ease;
+}
+
+.fractionSliceAnim {
+  animation: simpleFade 0.4s ease forwards;
+  animation-delay: calc(var(--i) * 300ms);
+  opacity: 0;
+}
+
+/* ─── Number line dot slide ──────────────────────────────── */
+@keyframes dotSlide {
+  from { transform: translateX(var(--startX)); }
+  to   { transform: translateX(0); }
+}
+
+.slidingDot {
+  animation: dotSlide 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* ─── Reduced motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .fadeRise,
+  .fadeOut,
+  .groupFade,
+  .slideIn,
+  .simpleFade,
+  .fractionSliceAnim,
+  .slidingDot {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

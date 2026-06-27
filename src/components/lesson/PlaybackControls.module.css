@@ -1,0 +1,124 @@
+.controlsBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+  background-color: #f1f5f9;
+  border-radius: 12px;
+}
+
+.iconBtn, .playPauseBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #334155;
+}
+
+.iconBtn {
+  font-size: 1.5rem;
+  padding: 8px;
+  border-radius: 50%;
+}
+.iconBtn:hover:not(:disabled) {
+  background-color: #e2e8f0;
+}
+.iconBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.playPauseBtn {
+  font-size: 2rem;
+  padding: 12px;
+  background-color: #3b82f6;
+  color: white;
+  border-radius: 50%;
+}
+.playPauseBtn:hover:not(:disabled) {
+  background-color: #2563eb;
+  transform: scale(1.05);
+}
+
+.speedSelector select {
+  padding: 8px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background-color: white;
+  cursor: pointer;
+  outline: none;
+}
+.speedSelector select:focus {
+  border-color: #3b82f6;
+}
+
+/* ─── High contrast toggle button ────────────────────── */
+.contrastBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 150ms ease;
+  margin-left: 8px;
+}
+
+.contrastBtn:hover {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.contrastBtn:active {
+  transform: scale(0.95);
+}
+
+/* ─── Responsive ─────────────────────────────────────── */
+@media (max-width: 480px) {
+  .controlsBar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+  .speedSelector select {
+    font-size: 0.9rem;
+  }
+}
+
+/* ─── Micro interactions ─────────────────────────────── */
+.iconBtn,
+.playPauseBtn {
+  transition: transform 150ms ease, background-color 150ms ease !important;
+}
+
+.iconBtn:hover:not(:disabled) {
+  transform: scale(1.03);
+}
+
+.iconBtn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.playPauseBtn:hover:not(:disabled) {
+  transform: scale(1.03);
+}
+
+.playPauseBtn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ─── Reduced motion ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

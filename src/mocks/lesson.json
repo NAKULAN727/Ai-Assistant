@@ -1,0 +1,68 @@
+{
+  "lesson": {
+    "title": "Addition up to 10",
+    "steps": [
+      {
+        "id": "step-1",
+        "narration": "Let's learn how to add! We have three apples on the left, and two apples on the right. Let's count them together.",
+        "visual": {
+          "type": "addition",
+          "config": {
+            "a": 3,
+            "b": 2,
+            "objectType": "apple"
+          }
+        },
+        "interaction": {
+          "type": "tap",
+          "prompt": "Tap the first group of apples to count them.",
+          "expectedAction": "tap_group_0"
+        }
+      },
+      {
+        "id": "step-2",
+        "narration": "Great! Now let's jump along the number line. We start at zero, jump three steps, then two more steps. Where do we land?",
+        "visual": {
+          "type": "numberLine",
+          "config": {
+            "min": 0,
+            "max": 10,
+            "highlight": [3, 5],
+            "jump": 3
+          }
+        },
+        "interaction": {
+          "type": "multiple_choice",
+          "prompt": "What is 3 + 2?",
+          "options": [
+            { "id": "opt-4", "text": "4" },
+            { "id": "opt-5", "text": "5" },
+            { "id": "opt-6", "text": "6" }
+          ],
+          "expectedAction": "opt-5"
+        }
+      },
+      {
+        "id": "step-3",
+        "narration": "Wonderful! Now look at this fraction bar. One out of four parts is highlighted. That is one quarter.",
+        "visual": {
+          "type": "fractionBar",
+          "config": {
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        "interaction": {
+          "type": "number_input",
+          "prompt": "Enter the total number of apples from step one.",
+          "expectedAction": 5
+        }
+      }
+    ],
+    "summary": {
+      "conceptLearned": "Addition means putting two groups together to find the total.",
+      "answer": "3 + 2 = 5",
+      "skillsPracticed": ["Counting objects", "Number line jumps", "Reading fractions"]
+    }
+  }
+}

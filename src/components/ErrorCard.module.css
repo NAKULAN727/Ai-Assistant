@@ -1,0 +1,117 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  padding: 40px 36px;
+  box-shadow: var(--shadow-lg);
+  border: 1.5px solid #FECACA;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  margin: 0 auto;
+  transition: box-shadow 200ms ease;
+}
+
+.card:hover {
+  box-shadow: 0 16px 32px rgba(239, 68, 68, 0.1);
+}
+
+.avatar {
+  animation: wobble 2s ease-in-out infinite;
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(0deg); }
+  20%       { transform: rotate(-6deg); }
+  40%       { transform: rotate(6deg); }
+  60%       { transform: rotate(-3deg); }
+  80%       { transform: rotate(3deg); }
+}
+
+.heading {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--color-text);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.body {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.retryBtn {
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  font-family: var(--font-family);
+  color: white;
+  background: linear-gradient(135deg, #4A7CF7, #6366F1);
+  border-radius: var(--radius-md);
+  box-shadow: 0 3px 10px rgba(74, 124, 247, 0.35);
+  transition: all 150ms ease;
+}
+
+.retryBtn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(74, 124, 247, 0.45);
+}
+
+.retryBtn:active {
+  transform: scale(0.97);
+}
+
+.homeBtn {
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  font-family: var(--font-family);
+  color: var(--color-primary-dark);
+  background: var(--color-primary-light);
+  border: 1.5px solid rgba(74, 124, 247, 0.25);
+  border-radius: var(--radius-md);
+  transition: all 150ms ease;
+}
+
+.homeBtn:hover {
+  transform: scale(1.03);
+  background: #D6E4FD;
+  border-color: var(--color-primary);
+}
+
+.homeBtn:active {
+  transform: scale(0.97);
+}
+
+/* ─── Responsive ────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 20px;
+  }
+  .actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .retryBtn,
+  .homeBtn {
+    width: 100%;
+  }
+}
+
+/* ─── Reduced motion ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .avatar { animation: none !important; }
+  .retryBtn, .homeBtn { transition: none !important; }
+}

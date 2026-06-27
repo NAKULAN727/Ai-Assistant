@@ -1,0 +1,30 @@
+.voiceSelector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.voiceLabel {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.voiceSelect {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  font-family: var(--font-family);
+  background: var(--color-card);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.voiceSelect:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(74, 124, 247, 0.12);
+}

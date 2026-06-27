@@ -1,0 +1,408 @@
+.wrapper {
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.stepIndicator {
+  padding: 12px 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.canvas {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  min-height: 300px;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.visualContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.groupLabel {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* Grid for objects */
+.grid {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  align-items: center;
+}
+
+.gridItem {
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Addition */
+.additionLayout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.operatorRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.equalsRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 2px solid var(--color-border);
+}
+
+.operator {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+/* Subtraction */
+.subtractionLayout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.removeLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.removeCount {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-error, #EF4444);
+}
+
+.removing {
+  opacity: 0.65;
+  animation: fadeRemove 0.5s ease both;
+}
+
+@keyframes fadeRemove {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0.65; transform: scale(0.9); }
+}
+
+.removedItem {
+  position: relative;
+  display: inline-flex;
+}
+
+.crossOut {
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  right: -6px;
+  height: 4px;
+  background: var(--color-error, #EF4444);
+  transform: rotate(-15deg);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Multiplication */
+.multiplicationLayout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.multiplicationLabel {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+/* Coins */
+.coinRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 350px;
+}
+
+/* Result */
+.resultBadge {
+  width: 80px;
+  height: 80px;
+  background: var(--color-success);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+  50% { box-shadow: 0 0 0 16px rgba(34, 197, 94, 0); }
+}
+
+.checkmark {
+  font-size: 2.5rem;
+  color: white;
+  font-weight: 700;
+}
+
+.resultText {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-success);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* Objects container and group wrapper */
+.objectsContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.groupWrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.groupRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.highlighted {
+  border-radius: 12px;
+  box-shadow: 0 0 12px 4px rgba(245, 158, 11, 0.6);
+  transform: scale(1.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: highlightPulse 2s infinite ease-in-out;
+}
+
+@keyframes highlightPulse {
+  0%, 100% { box-shadow: 0 0 12px 2px rgba(245, 158, 11, 0.6); }
+  50% { box-shadow: 0 0 20px 6px rgba(245, 158, 11, 0.9); }
+}
+
+/* Number Line */
+.numberLineContainer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.numberLineSvg {
+  max-width: 100%;
+  overflow: visible;
+}
+
+.jumpPath {
+  stroke-dasharray: 6, 4;
+  animation: dash 15s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.jumpGroup {
+  animation: jumpFadeIn 0.5s ease both;
+}
+
+@keyframes jumpFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Place Value Blocks */
+.placeValueLayout {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 10px;
+}
+
+.blockContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.tensWrapper {
+  display: flex;
+  gap: 8px;
+}
+
+.tensColumn {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  background: var(--color-primary-light);
+  padding: 4px;
+  border: 2px solid var(--color-primary);
+  border-radius: 6px;
+  animation: columnPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes columnPop {
+  from { opacity: 0; transform: translateY(20px) scaleY(0.5); }
+  to { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+.tensUnit {
+  width: 22px;
+  height: 22px;
+  background: var(--color-primary);
+  border-radius: 3px;
+}
+
+.onesGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  background: #FFFBEB;
+  padding: 6px;
+  border: 2px solid var(--color-warning);
+  border-radius: 8px;
+  align-self: flex-end;
+  min-height: 52px;
+  min-width: 52px;
+}
+
+.onesUnit {
+  width: 22px;
+  height: 22px;
+  background: var(--color-warning);
+  border-radius: 4px;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.badgeLabel {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Clock */
+.clockContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.clockLabel {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-text);
+  font-family: monospace;
+  background: var(--color-primary-light);
+  padding: 4px 16px;
+  border-radius: 8px;
+}
+
+/* Bar Chart */
+.barChartLayout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-end;
+  height: 180px;
+  padding: 10px 20px;
+  border-bottom: 3px solid var(--color-text-secondary);
+}
+
+.barContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.barVal {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.bar {
+  width: 36px;
+  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  border-radius: 6px 6px 0 0;
+  box-shadow: var(--shadow-sm);
+  animation: growBar 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.1) both;
+}
+
+@keyframes growBar {
+  from { transform: scaleY(0); transform-origin: bottom; }
+  to { transform: scaleY(1); transform-origin: bottom; }
+}
+
+.barLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* Result Badge Container */
+.resultBadgeContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
